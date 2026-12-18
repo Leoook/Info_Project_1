@@ -1,6 +1,7 @@
 import mysql.connector # Importing mysql.connector for MySQL database connection
 from mysql.connector import pooling # Importing pooling for connection pooling - a way to manage multiple connections efficiently
 import threading # Importing threading for thread-safe operations - necessary for multi-threaded applications 
+import os # Importing os to read the database credentials from environment variables
 import logging # Importing logging for logging database operations - a way to track events that happen during execution
 
 class DbConnection:
@@ -11,10 +12,10 @@ class DbConnection:
     
     # Database configuration dictionary for connection parameters
     _config = {
-        'host': 'localhost',                # Database server host
-        'user': 'root',                     # Database user
-        'password': '',                     # Database password
-        'database': 'trip_manager',              # Database name
+        'host': os.environ.get('DB_HOST', 'localhost'),                # Database server host
+        'user': os.environ.get('DB_USER', 'root'),                     # Database user
+        'password': os.environ.get('DB_PASSWORD', ''),                     # Database password
+        'database': os.environ.get('DB_NAME', 'trip_manager'),              # Database name
         'charset': 'utf8mb4',               # Character set for Unicode support
         'collation': 'utf8mb4_unicode_ci',  # Collation for Unicode
         'autocommit': False,                # Disable autocommit for transactions

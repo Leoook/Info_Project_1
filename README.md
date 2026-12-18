@@ -32,7 +32,7 @@ Trip Manager is a comprehensive, role-based application for school trip manageme
 ## ✨ Features
 
 ### For Students
-- **Secure Login**: Authentication with username/password.
+- **Login**: Authentication with username/password.
 - **Activity Subscription**: Browse and enroll in activities (with conflict and capacity checks).
 - **Expense Management**: Add, split, and track expenses; see debts and settlements.
 - **Feedback System**: Rate and comment on activities you participated in.
@@ -50,7 +50,7 @@ Trip Manager is a comprehensive, role-based application for school trip manageme
 ### Security & Data Integrity
 - **Role-Based Access**: Students and teachers see different dashboards and features.
 - **Database Constraints**: Teachers cannot be enrolled in activities (enforced by a CHECK constraint in the database schema).
-- **Authentication**: Secure login for all users.
+- **Authentication**: Login for all users. Passwords are currently stored and compared in plain text (school project); hashing them (e.g. bcrypt) is the next planned improvement.
 
 ---
 
@@ -84,7 +84,7 @@ Trip Manager is a comprehensive, role-based application for school trip manageme
 4. **Set Up the Database:**
    - Install MySQL and create a database/user as described below.
    - Run `database_setup.sql` to create tables and sample data.
-   - Update your database credentials in `PythonExpenseApp/db_connection.py` if needed.
+   - Set your database credentials with environment variables (see below).
 
 ---
 
@@ -104,7 +104,16 @@ Trip Manager is a comprehensive, role-based application for school trip manageme
    mysql -u root -p trip_manager < PythonExpenseApp/database_setup.sql
    ```
 4. **Configure Connection:**
-   Edit `PythonExpenseApp/db_connection.py` with your MySQL credentials.
+   The app reads the credentials from environment variables, so no password is stored in the code:
+   ```sh
+   # macOS/Linux
+   export DB_USER=trip_user
+   export DB_PASSWORD=secure_password
+   # Windows (PowerShell)
+   $env:DB_USER="trip_user"
+   $env:DB_PASSWORD="secure_password"
+   ```
+   Optional: `DB_HOST` (default `localhost`) and `DB_NAME` (default `trip_manager`).
 
 ---
 
